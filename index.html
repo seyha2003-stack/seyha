@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- OG_META_PLACEHOLDER -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- WELCOME LOGO INTRO SPLASH -->
+  <div id="welcomeSplash" class="welcome-splash" title="ចុចដើម្បីបន្ត">
+    <div class="splash-inner">
+      <div class="splash-logo-wrap">
+        <div class="splash-ring"></div>
+        <img id="splashLogo" src="/default-logo.svg" alt="Logo វត្ត" class="splash-logo" />
+      </div>
+      <div id="splashTitle" class="splash-title">វត្តឧត្តមមុនីសុវណ្ណព្រឹក្សា</div>
+      <div class="splash-sub">☸ សូមស្វាគមន៍ពុទ្ធបរិស័ទ និងសប្បុរសជន ☸</div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand" data-nav="home">
+        <img id="navLogo" src="/default-logo.svg" alt="Logo វត្ត" class="brand-logo" />
+        <div class="brand-text">
+          <span id="navPagodaName" class="brand-title">វត្តសុវណ្ណារាម</span>
+          <span id="navPagodaSub" class="brand-sub">ប្រព័ន្ធគ្រប់គ្រងវត្តអារាម</span>
+        </div>
+      </a>
+
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="បើកម៉ឺនុយ">☰</button>
+
+      <nav id="mainNav" class="nav-links">
+        <button class="nav-btn active" data-section="home">ទំព័រដើម</button>
+        <button class="nav-btn" data-section="media">រូបភាព &amp; វីដេអូ</button>
+        <button class="nav-btn" data-section="events">កម្មវិធីបុណ្យ</button>
+        <button class="nav-btn" data-section="monks">ព្រះសង្ឃ &amp; គណៈកម្មការ</button>
+        <button class="nav-btn" data-section="donations">បញ្ជីបច្ច័យ</button>
+        <button class="nav-btn nav-admin" data-section="admin">
+          <span id="adminNavLabel">គ្រប់គ្រង &amp; Facebook</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- HOME SECTION -->
+    <section id="sec-home" class="page-section active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-info">
+            <div class="hero-badge">☸ គេហទំព័រផ្លូវការវត្តអារាម</div>
+            <h1 id="heroTitle" class="hero-title">វត្តសុវណ្ណារាម</h1>
+            <p id="heroSubtitle" class="hero-subtitle"></p>
+            <p id="heroBannerNote" class="hero-note"></p>
+            <div class="hero-meta">
+              <div><strong>ព្រះចៅអធិការ៖</strong> <span id="heroAbbot"></span></div>
+              <div><strong>អាសយដ្ឋាន៖</strong> <span id="heroAddress"></span></div>
+              <div><strong>ទំនាក់ទំនង៖</strong> <span id="heroPhone"></span></div>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-gold" data-goto="media">មើលរូបភាព និងវីដេអូ</button>
+              <button class="btn btn-fb" id="shareHomeFbBtn">ចែករំលែកទៅ Facebook</button>
+              <a id="openFbPageBtn" href="https://www.facebook.com" target="_blank" rel="noopener" class="btn btn-outline-light">ទំព័រ Facebook វត្ត ↗</a>
+            </div>
+          </div>
+          <div class="hero-emblem-card">
+            <div class="hero-logo-stage" id="heroLogoStage" title="ចុចលើ Logo ដើម្បីមើលចលនា">
+              <div class="hero-logo-halo"></div>
+              <div class="hero-logo-glow"></div>
+              <img id="heroLogo" src="/default-logo.svg" alt="Logo វត្ត" class="hero-logo" />
+            </div>
+            <div class="logo-tap-hint">✨ ចុចលើ Logo ដើម្បីមើលចលនា</div>
+            <div class="donation-box">
+              <div class="donation-box-title">សទ្ធាជ្រះថ្លា / ប្រគេនបច្ច័យ</div>
+              <div id="heroDonationInfo" class="donation-box-text"></div>
+            </div>
+            <div class="visitor-stats-bar" aria-label="ស្ថិតិអ្នកចូលមើល">
+              <div class="vstat">
+                <span class="vstat-num" id="statTotalViews">0</span>
+                <span class="vstat-label">👁 ចូលមើលសរុប</span>
+              </div>
+              <div class="vstat">
+                <span class="vstat-num" id="statUniqueVisitors">0</span>
+                <span class="vstat-label">👤 អ្នកទស្សនា</span>
+              </div>
+              <div class="vstat">
+                <span class="vstat-num" id="statTodayViews">0</span>
+                <span class="vstat-label">📅 ថ្ងៃនេះ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANIMATED BLESSING TICKER -->
+      <div class="blessing-ticker" aria-label="សារជូនដំណឹងរត់">
+        <div class="ticker-track">
+          <span id="tickerText1" class="ticker-item">☸ សូមអនុមោទនាបុណ្យកុសល • សូមស្វាគមន៍មកកាន់គេហទំព័រផ្លូវការរបស់វត្តអារាម ☸</span>
+          <span id="tickerText2" class="ticker-item" aria-hidden="true">☸ សូមអនុមោទនាបុណ្យកុសល • សូមស្វាគមន៍មកកាន់គេហទំព័រផ្លូវការរបស់វត្តអារាម ☸</span>
+        </div>
+      </div>
+
+      <div class="container home-grid">
+        <div class="home-main">
+          <div class="section-header">
+            <h2>សេចក្តីជូនដំណឹង និងព័ត៌មានវត្ត</h2>
+            <button class="link-btn" data-goto="events">មើលកម្មវិធីបុណ្យ →</button>
+          </div>
+          <div id="homePostsList" class="cards-stack"></div>
+
+          <div class="section-header mt-lg">
+            <h2>រូបភាព និងវីដេអូថ្មីៗ</h2>
+            <button class="link-btn" data-goto="media">មើលទាំងអស់ →</button>
+          </div>
+          <div id="homeMediaGrid" class="media-grid"></div>
+        </div>
+
+        <aside class="home-sidebar">
+          <div class="card">
+            <h3 class="card-title">📅 កម្មវិធីបុណ្យជិតមកដល់</h3>
+            <div id="homeEventsList" class="mini-list"></div>
+          </div>
+
+          <div class="card mt-md">
+            <h3 class="card-title">📘 Facebook ផ្លូវការរបស់វត្ត</h3>
+            <p class="muted small">ភ្ជាប់ទំព័រ Facebook របស់វត្តដើម្បីបង្ហាញព័ត៌មាន និងការផ្សាយផ្ទាល់នៅទីនេះ។</p>
+            <div id="fbEmbedContainer" class="fb-embed-box"></div>
+            <div class="mt-sm">
+              <a id="sidebarFbLink" href="#" target="_blank" rel="noopener" class="btn btn-fb btn-full">បើកទំព័រ Facebook វត្ត</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MEDIA ARCHIVE SECTION -->
+    <section id="sec-media" class="page-section">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <h1>បណ្ណសាររូបភាព និងវីដេអូ</h1>
+            <p class="muted">រក្សាទុក ទស្សនា ទាញយក និងចែករំលែករូបភាព វីដេអូសកម្មភាពវត្តទៅកាន់ Facebook</p>
+          </div>
+          <button class="btn btn-gold" id="quickUploadBtn">+ បង្ហោះរូបភាព/វីដេអូ</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs">
+            <button class="chip active" data-media-type="all">ទាំងអស់</button>
+            <button class="chip" data-media-type="photo">រូបភាព</button>
+            <button class="chip" data-media-type="video">វីដេអូ</button>
+          </div>
+          <select id="mediaCategoryFilter" class="input-sm">
+            <option value="all">គ្រប់ប្រភេទ</option>
+            <option value="បុណ្យប្រពៃណី">បុណ្យប្រពៃណី</option>
+            <option value="សកម្មភាពសង្ឃ">សកម្មភាពសង្ឃ</option>
+            <option value="កសាងសមិទ្ធផល">កសាងសមិទ្ធផល</option>
+            <option value="ទេសនា">ទេសនា</option>
+            <option value="ទូទៅ">ទូទៅ</option>
+          </select>
+          <input id="mediaSearchInput" type="search" class="input-sm" placeholder="ស្វែងរកតាមចំណងជើង..." />
+        </div>
+
+        <div id="mediaArchiveGrid" class="media-grid"></div>
+      </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section id="sec-events" class="page-section">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <h1>កម្មវិធីបុណ្យ និងព្រឹត្តិការណ៍</h1>
+            <p class="muted">កាលវិភាគបុណ្យប្រពៃណី និងពិធីសាសនានានាក្នុងវត្ត</p>
+          </div>
+        </div>
+        <div id="eventsList" class="events-grid"></div>
+      </div>
+    </section>
+
+    <!-- MONKS & COMMITTEE SECTION -->
+    <section id="sec-monks" class="page-section">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <h1>ព្រះសង្ឃ និងគណៈកម្មការវត្ត</h1>
+            <p class="muted">បញ្ជីរាយនាមព្រះចៅអធិការ ព្រះសង្ឃ និងគណៈកម្មការអាចារ្យវត្ត</p>
+          </div>
+        </div>
+        <div id="monksList" class="monks-grid"></div>
+      </div>
+    </section>
+
+    <!-- DONATIONS SECTION -->
+    <section id="sec-donations" class="page-section">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <h1>បញ្ជីចំណូល-ចំណាយ និងបច្ច័យសប្បុរសធម៌</h1>
+            <p class="muted">តម្លាភាពហិរញ្ញវត្ថុ និងការចូលរួមបច្ច័យកសាងវត្តអារាម</p>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="donationStats"></div>
+
+        <div class="card mt-md">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>កាលបរិច្ឆេទ</th>
+                  <th>ប្រភេទ</th>
+                  <th>សប្បុរសជន / ប្រភព</th>
+                  <th>គោលបំណង</th>
+                  <th>ចំនួនទឹកប្រាក់</th>
+                  <th>កំណត់ចំណាំ</th>
+                </tr>
+              </thead>
+              <tbody id="donationsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN & FACEBOOK HUB SECTION -->
+    <section id="sec-admin" class="page-section">
+      <div class="container">
+        <div id="adminLoginCard" class="card login-card">
+          <h2>ចូលប្រព័ន្ធគ្រប់គ្រងវត្ត (Admin)</h2>
+          <p class="muted">សូមបញ្ចូលលេខសម្ងាត់អ្នកគ្រប់គ្រង ដើម្បីបង្ហោះរូបភាព វីដេអូ ផ្លាស់ប្តូរ Logo និងគ្រប់គ្រងទិន្នន័យវត្ត។</p>
+          <div class="hint-box">លេខសម្ងាត់លំនាំដើមដំបូង៖ <strong>1234</strong> (អ្នកអាចប្តូរវាបាននៅក្នុងផ្ទាំង «កំណត់ Logo &amp; ព័ត៌មានវត្ត»)</div>
+          <form id="loginForm" class="form-stack mt-md">
+            <label>លេខសម្ងាត់ (Passcode)</label>
+            <input type="password" id="loginPasscode" class="input" placeholder="បញ្ចូលលេខសម្ងាត់..." required />
+            <button type="submit" class="btn btn-gold">ចូលគ្រប់គ្រង</button>
+          </form>
+        </div>
+
+        <div id="adminDashboard" class="hidden">
+          <div class="page-head">
+            <div>
+              <h1>ផ្ទាំងគ្រប់គ្រងវត្តអារាម &amp; Facebook</h1>
+              <p class="muted">គ្រប់គ្រងរូបភាព វីដេអូ Logo ព័ត៌មានវត្ត និងឧបករណ៍ផ្សព្វផ្សាយលើ Facebook</p>
+            </div>
+            <button id="logoutBtn" class="btn btn-outline">ចាកចេញ (Logout)</button>
+          </div>
+
+          <div id="adminAnalyticsBar" class="stats-grid mb-md"></div>
+
+          <div class="admin-tabs">
+            <button class="admin-tab active" data-admin-tab="upload">📤 បង្ហោះរូបភាព / វីដេអូ</button>
+            <button class="admin-tab" data-admin-tab="branding">☸ Logo &amp; ព័ត៌មានវត្ត</button>
+            <button class="admin-tab" data-admin-tab="manage">📋 គ្រប់គ្រងកម្មវិធី / សង្ឃ / បច្ច័យ</button>
+            <button class="admin-tab" data-admin-tab="facebook">📘 មជ្ឈមណ្ឌល Facebook</button>
+          </div>
+
+          <!-- TAB 1: UPLOAD MEDIA -->
+          <div id="atab-upload" class="admin-panel active">
+            <div class="two-col">
+              <div class="card">
+                <h3>បង្ហោះឯកសាររូបភាព ឬវីដេអូពីម៉ាស៊ីន</h3>
+                <form id="uploadMediaForm" class="form-stack mt-sm">
+                  <label>ជ្រើសរើសរូបភាព (JPG/PNG/WebP) ឬ វីដេអូ (MP4/WebM/MOV)</label>
+                  <input type="file" id="mediaFileInput" accept="image/*,video/*" class="input" required />
+                  <label>ចំណងជើង</label>
+                  <input type="text" id="mediaTitleInput" class="input" placeholder="ឧ. ពិធីបុណ្យភ្ជុំបិណ្ឌ ឆ្នាំ២០២៦" required />
+                  <label>ប្រភេទ</label>
+                  <select id="mediaCategoryInput" class="input">
+                    <option value="បុណ្យប្រពៃណី">បុណ្យប្រពៃណី</option>
+                    <option value="សកម្មភាពសង្ឃ">សកម្មភាពសង្ឃ</option>
+                    <option value="កសាងសមិទ្ធផល">កសាងសមិទ្ធផល</option>
+                    <option value="ទេសនា">ទេសនា</option>
+                    <option value="ទូទៅ">ទូទៅ</option>
+                  </select>
+                  <label>ពិពណ៌នា (ស្រេចចិត្ត)</label>
+                  <textarea id="mediaDescInput" class="input" rows="3" placeholder="សរសេររៀបរាប់សកម្មភាព..."></textarea>
+                  <button type="submit" class="btn btn-gold" id="uploadMediaSubmitBtn">រក្សាទុកឯកសារ</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3>ឬ ភ្ជាប់តំណវីដេអូពី Facebook / YouTube</h3>
+                <form id="externalMediaForm" class="form-stack mt-sm">
+                  <label>ប្រភេទ</label>
+                  <select id="extTypeInput" class="input">
+                    <option value="video">វីដេអូ (YouTube / Facebook Video)</option>
+                    <option value="photo">តំណរូបភាព (Image URL)</option>
+                  </select>
+                  <label>ចំណងជើង</label>
+                  <input type="text" id="extTitleInput" class="input" placeholder="ឧ. ព្រះធម៌ទេសនាពិសេស" required />
+                  <label>តំណភ្ជាប់ (URL)</label>
+                  <input type="url" id="extUrlInput" class="input" placeholder="https://www.youtube.com/watch?v=... ឬ https://www.facebook.com/..." required />
+                  <label>ប្រភេទកម្មវិធី</label>
+                  <select id="extCategoryInput" class="input">
+                    <option value="ទេសនា">ទេសនា</option>
+                    <option value="បុណ្យប្រពៃណី">បុណ្យប្រពៃណី</option>
+                    <option value="សកម្មភាពសង្ឃ">សកម្មភាពសង្ឃ</option>
+                    <option value="កសាងសមិទ្ធផល">កសាងសមិទ្ធផល</option>
+                    <option value="ទូទៅ">ទូទៅ</option>
+                  </select>
+                  <label>ពិពណ៌នា</label>
+                  <textarea id="extDescInput" class="input" rows="2"></textarea>
+                  <button type="submit" class="btn btn-outline">បន្ថែមតំណភ្ជាប់</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card mt-md">
+              <h3>គ្រប់គ្រងរូបភាព និងវីដេអូដែលបានរក្សាទុក</h3>
+              <div id="adminMediaList" class="admin-list mt-sm"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: BRANDING & SETTINGS -->
+          <div id="atab-branding" class="admin-panel">
+            <div class="two-col">
+              <div class="card">
+                <h3>ដាក់ / ប្តូរ Logo វត្តអារាម</h3>
+                <p class="muted small">Logo នេះនឹងបង្ហាញលើក្បាលទំព័រ, រូបតំណាង Favicon, លើរូបភាពសម្រាប់ Facebook និងពេលចែករំលែកតំណលើ Facebook។</p>
+                <div class="logo-preview-wrap mt-sm">
+                  <img id="settingsLogoPreview" src="/default-logo.svg" alt="Logo Preview" class="logo-preview-img" />
+                </div>
+                <form id="logoUploadForm" class="form-stack mt-sm">
+                  <input type="file" id="logoFileInput" accept="image/*" class="input" required />
+                  <button type="submit" class="btn btn-gold">បង្ហោះ និងប្រើ Logo នេះ</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3>កែប្រែព័ត៌មានវត្ត និងការភ្ជាប់ Facebook</h3>
+                <form id="settingsForm" class="form-stack mt-sm">
+                  <label>ឈ្មោះវត្ត</label>
+                  <input type="text" name="pagodaName" class="input" required />
+                  <label>ពាក្យស្លោក / ពិពណ៌នាខ្លី</label>
+                  <input type="text" name="pagodaSubtitle" class="input" />
+                  <label>ព្រះចៅអធិការ</label>
+                  <input type="text" name="abbotName" class="input" />
+                  <label>អាសយដ្ឋានវត្ត</label>
+                  <input type="text" name="address" class="input" />
+                  <label>លេខទូរស័ព្ទទំនាក់ទំនង</label>
+                  <input type="text" name="phone" class="input" />
+                  <label>ព័ត៌មានធនាគារ / ABA / ACLEDA សម្រាប់ប្រគេនបច្ច័យ</label>
+                  <input type="text" name="donationInfo" class="input" />
+                  <label>សារស្វាគមន៍លើ Banner</label>
+                  <textarea name="bannerNote" class="input" rows="2"></textarea>
+                  <label>តំណទំព័រ Facebook របស់វត្ត (Facebook Page URL)</label>
+                  <input type="url" name="facebookPageUrl" class="input" placeholder="https://www.facebook.com/YourPagodaPage" />
+                  <label>Public Domain URL (ពេលដាក់លើអ៊ីនធឺណិត ឧ. https://wat-name.com)</label>
+                  <input type="url" name="publicBaseUrl" class="input" placeholder="ទុកទំនេរប្រសិនបើប្រើតាម domain បច្ចុប្បន្ន" />
+                  <label>ផ្លាស់ប្តូរលេខសម្ងាត់ Admin ថ្មី (ទុកទំនេរប្រសិនបើមិនប្តូរ)</label>
+                  <input type="password" name="newPasscode" class="input" placeholder="យ៉ាងតិច ៤ ខ្ទង់..." />
+                  <button type="submit" class="btn btn-gold">រក្សាទុកការកំណត់</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: MANAGE DATA -->
+          <div id="atab-manage" class="admin-panel">
+            <div class="two-col">
+              <div class="card">
+                <h3>+ បន្ថែមសេចក្តីជូនដំណឹង / អត្ថបទ</h3>
+                <form id="addPostForm" class="form-stack mt-sm">
+                  <input type="text" name="title" class="input" placeholder="ចំណងជើងសេចក្តីជូនដំណឹង" required />
+                  <textarea name="body" class="input" rows="3" placeholder="ខ្លឹមសារ..." required></textarea>
+                  <input type="text" name="author" class="input" placeholder="អ្នកផ្សាយ (ឧ. គណៈកម្មការវត្ត)" />
+                  <button type="submit" class="btn btn-gold">ផ្សព្វផ្សាយ</button>
+                </form>
+                <div id="adminPostsList" class="admin-list mt-md"></div>
+              </div>
+
+              <div class="card">
+                <h3>+ បន្ថែមកម្មវិធីបុណ្យ</h3>
+                <form id="addEventForm" class="form-stack mt-sm">
+                  <input type="text" name="title" class="input" placeholder="ឈ្មោះពិធីបុណ្យ" required />
+                  <div class="two-col-sm">
+                    <input type="date" name="date" class="input" required />
+                    <input type="text" name="time" class="input" placeholder="ម៉ោង (ឧ. 07:30 ព្រឹក)" />
+                  </div>
+                  <input type="text" name="location" class="input" placeholder="ទីតាំង (ឧ. ឧបដ្ឋានសាលា)" />
+                  <textarea name="description" class="input" rows="2" placeholder="ព័ត៌មានបន្ថែម..."></textarea>
+                  <button type="submit" class="btn btn-gold">រក្សាទុកកម្មវិធីបុណ្យ</button>
+                </form>
+                <div id="adminEventsList" class="admin-list mt-md"></div>
+              </div>
+            </div>
+
+            <div class="two-col mt-md">
+              <div class="card">
+                <h3>+ បន្ថែមព្រះសង្ឃ / គណៈកម្មការ</h3>
+                <form id="addMonkForm" class="form-stack mt-sm">
+                  <input type="text" name="name" class="input" placeholder="ព្រះនាម / ឈ្មោះ" required />
+                  <div class="two-col-sm">
+                    <select name="type" class="input">
+                      <option value="ព្រះសង្ឃ">ព្រះសង្ឃ</option>
+                      <option value="គណៈកម្មការ">គណៈកម្មការ</option>
+                      <option value="អាចារ្យ">អាចារ្យ</option>
+                    </select>
+                    <input type="text" name="role" class="input" placeholder="តួនាទី (ឧ. ព្រះចៅអធិការ)" required />
+                  </div>
+                  <div class="two-col-sm">
+                    <input type="text" name="vassa" class="input" placeholder="វស្សា (ឧ. ១០ វស្សា)" />
+                    <input type="text" name="phone" class="input" placeholder="លេខទូរស័ព្ទ" />
+                  </div>
+                  <input type="text" name="note" class="input" placeholder="ភារកិច្ច / កំណត់ចំណាំ" />
+                  <button type="submit" class="btn btn-gold">បន្ថែមក្នុងបញ្ជី</button>
+                </form>
+                <div id="adminMonksList" class="admin-list mt-md"></div>
+              </div>
+
+              <div class="card">
+                <h3>+ កត់ត្រាចំណូល / ចំណាយបច្ច័យ</h3>
+                <form id="addDonationForm" class="form-stack mt-sm">
+                  <div class="two-col-sm">
+                    <select name="kind" class="input">
+                      <option value="income">ចំណូល (បច្ច័យសប្បុរសជន)</option>
+                      <option value="expense">ចំណាយ (ទូទាត់ក្នុងវត្ត)</option>
+                    </select>
+                    <input type="date" name="date" class="input" required />
+                  </div>
+                  <input type="text" name="donorName" class="input" placeholder="ឈ្មោះសប្បុរសជន / អ្នកទទួល" required />
+                  <input type="text" name="purpose" class="input" placeholder="គោលបំណង (ឧ. កសាងវិហារ)" required />
+                  <div class="two-col-sm">
+                    <input type="number" name="amount" class="input" placeholder="ចំនួនទឹកប្រាក់" min="0" step="any" required />
+                    <select name="currency" class="input">
+                      <option value="KHR">រៀល (KHR ៛)</option>
+                      <option value="USD">ដុល្លារ (USD $)</option>
+                    </select>
+                  </div>
+                  <input type="text" name="note" class="input" placeholder="កំណត់ចំណាំ (ស្រេចចិត្ត)" />
+                  <button type="submit" class="btn btn-gold">កត់ត្រាបញ្ជី</button>
+                </form>
+                <div id="adminDonationsList" class="admin-list mt-md"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: FACEBOOK HUB -->
+          <div id="atab-facebook" class="admin-panel">
+            <div class="two-col">
+              <div class="card">
+                <h3>🎨 ដាក់ Logo វត្តលើរូបភាព សម្រាប់បង្ហោះ Facebook</h3>
+                <p class="muted small">ជ្រើសរើសរូបភាពពីបណ្ណសារវត្ត រួចបញ្ចូលអក្សរចំណងជើង ដើម្បីទាញយករូបភាពមាន Logo វត្តរួចជាស្រេចសម្រាប់បង្ហោះលើ Facebook Page។</p>
+                <div class="form-stack mt-sm">
+                  <label>ជ្រើសរើសរូបភាព</label>
+                  <select id="fbPhotoSelect" class="input"></select>
+                  <label>ទីតាំង Logo</label>
+                  <select id="fbLogoPosSelect" class="input">
+                    <option value="top-right">ជ្រុងខាងលើស្តាំ</option>
+                    <option value="top-left">ជ្រុងខាងលើឆ្វេង</option>
+                    <option value="bottom-right">ជ្រុងខាងក្រោមស្តាំ</option>
+                  </select>
+                  <label>អក្សរលើរូបភាព (ស្រេចចិត្ត)</label>
+                  <input type="text" id="fbOverlayCaption" class="input" placeholder="ឧ. សូមអនុមោទនាបុណ្យកុសល..." />
+                  <button type="button" id="downloadBrandedPngBtn" class="btn btn-fb">⬇ ទាញយករូបភាពមាន Logo (PNG)</button>
+                </div>
+                <div class="canvas-wrap mt-sm">
+                  <canvas id="brandedCanvas" width="1200" height="800"></canvas>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>📝 បង្កើតខ្លឹមសារបង្ហោះ Facebook (Caption Generator)</h3>
+                <p class="muted small">ជ្រើសរើសកម្មវិធីបុណ្យ ឬព័ត៌មានវត្ត ដើម្បីបង្កើតសំណេរស្អាតៗរួច Copy យកទៅផុសលើ Facebook។</p>
+                <div class="form-stack mt-sm">
+                  <label>ប្រភពទិន្នន័យ</label>
+                  <select id="fbCaptionSource" class="input"></select>
+                  <textarea id="fbGeneratedCaption" class="input" rows="10"></textarea>
+                  <div class="two-col-sm">
+                    <button type="button" id="copyFbCaptionBtn" class="btn btn-gold">📋 ចម្លងអត្ថបទ (Copy)</button>
+                    <button type="button" id="shareCustomFbBtn" class="btn btn-fb">📘 ចែករំលែកតំណទៅ Facebook</button>
+                  </div>
+                </div>
+
+                <div class="guide-box mt-md">
+                  <h4>របៀបដាក់វេបសាយវត្តឱ្យប្រើបានពេញលេញលើ Facebook៖</h4>
+                  <ol>
+                    <li>វេបសាយនេះបានបង្កប់ <strong>Open Graph Tags (og:title, og:image, og:video)</strong> រួចជាស្រេច ដើម្បីឱ្យ Facebook បង្ហាញ Logo និងរូបភាពពេល Share តំណ។</li>
+                    <li>នៅលើម៉ាស៊ីនផ្ទាល់ (<code>localhost</code>) Facebook មិនអាចចូលមើលពីខាងក្រៅបានទេ។ ដើម្បីឱ្យ Facebook មើលឃើញ និង Share តំណបាន៖
+                      <ul>
+                        <li>បង្ហោះវេបសាយនេះទៅកាន់ Hosting (ដូចជា Render, Railway, VPS ឬ Cloudflare Tunnel) ដើម្បីទទួលបាន <code>https://...</code></li>
+                        <li>យកតំណ <code>https://...</code> មកដាក់ក្នុង «Public Domain URL» នៅផ្ទាំង Logo &amp; ព័ត៌មានវត្ត</li>
+                        <li>បើកទំព័រ <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener">Facebook Sharing Debugger</a> ដើម្បីពិនិត្យរូបភាព Logo Preview។</li>
+                      </ul>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="mediaModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <button id="closeModalBtn" class="modal-close" aria-label="បិទ">✕</button>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img id="footerLogo" src="/default-logo.svg" alt="Logo" class="footer-logo" />
+        <div>
+          <div id="footerName" class="footer-title">វត្តសុវណ្ណារាម</div>
+          <div id="footerAddress" class="muted small"></div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <span>👁 អ្នកចូលមើល៖ <strong id="footerViews">0</strong></span>
+        <span>•</span>
+        <a id="footerFbLink" href="#" target="_blank" rel="noopener">Facebook វត្ត</a>
+        <span>•</span>
+        <span id="footerPhone"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

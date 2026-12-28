@@ -1,0 +1,12 @@
+{
+  "name": "pagoda-management-web",
+  "version": "1.0.0",
+  "description": "Khmer Buddhist Pagoda Management Website with Photo/Video Archive, Custom Logo, and Facebook Integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
